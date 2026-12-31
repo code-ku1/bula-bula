@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Bula Bula Milk Tea</title>
+<meta name="claude:search" content="Sample website for a made-up milk tea shop. Visitors browse drinks and prices and build a sample order to see the total. Pink, playful cafe landing page and menu.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap">
+<style>
+/* one column: hero, menu, order total, visit */
+:root{--bg:#fff0f4;--card:#ffffff;--fg:#3b1f2b;--accent:#c22f66;--on:#ffffff;--soft:#ffd3e1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#251219;--card:#361b26;--fg:#ffe8ef;--accent:#ff86ae;--on:#251219;--soft:#56283a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#251219;--card:#361b26;--fg:#ffe8ef;--accent:#ff86ae;--on:#251219;--soft:#56283a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 Nunito,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:Fredoka,system-ui,sans-serif;line-height:1.1;margin:0 0 12px}
+h1{font-size:clamp(2.6rem,11vw,4rem);color:var(--accent)}
+h2{margin-top:40px}
+.note{background:var(--soft);border-radius:8px;padding:8px 12px;font-size:14px}
+.pearls{display:flex;gap:6px;margin:16px 0}
+.pearls i{width:18px;height:18px;border-radius:50%;background:var(--fg)}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+li{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:12px 14px}
+li span{flex:1;min-width:0}
+b{font-variant-numeric:tabular-nums}
+button{font:700 14px Nunito,system-ui,sans-serif;border:0;border-radius:99px;background:var(--accent);color:var(--on);padding:8px 16px;cursor:pointer}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:18px}
+</style>
+<main>
+<p class="note">Sample website. This shop, its menu and its prices are made up.</p>
+<h1>Bula Bula Milk Tea</h1>
+<p>Chewy pearls, creamy tea and your sweetness level, made when you order.</p>
+<div class="pearls" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<h2>Menu</h2>
+<ul id="menu"></ul>
+<div class="total"><span aria-live="polite">Sample total: <b id="sum">₱0</b></span><button id="clear">Clear</button></div>
+<p>Adding drinks only shows the total. No order is sent.</p>
+<h2>Visit us</h2>
+<p>123 Example Street<br>Open daily, 10 AM to 9 PM</p>
+</main>
+<script>
+const items=[["Classic pearl milk tea",79],["Wintermelon",85],["Okinawa brown sugar",95],["Taro",95],["Matcha",105]];
+let total=0;const sum=document.getElementById('sum'),menu=document.getElementById('menu');
+for(const [name,price] of items){
+const li=document.createElement('li');
+li.innerHTML=`<span>${name}</span><b>₱${price}</b><button aria-label="Add ${name}">Add</button>`;
+li.querySelector('button').onclick=()=>{total+=price;sum.textContent='₱'+total};
+menu.append(li);
+}
+document.getElementById('clear').onclick=()=>{total=0;sum.textContent='₱0'};
+</script>
+</html>
